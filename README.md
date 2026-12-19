@@ -1,53 +1,94 @@
 # Nuvora — Satu Tempat, Semua Pembayaran.
 
-**Nuvora** adalah aplikasi web frontend untuk simulasi pembayaran tagihan rutin, biaya kuliah, pulsa, dan paket data. Nuvora dirancang sebagai aplikasi pembayaran digital dengan tampilan modern, sederhana, dan mudah digunakan.
+**Nuvora** adalah aplikasi web frontend untuk simulasi pembayaran tagihan rutin, biaya kuliah, pulsa, dan paket data. Aplikasi ini dibuat sebagai proyek pembelajaran dengan tampilan modern, sederhana, dan responsif.
 
-## Fokus Desain
+> **Penting:** Nuvora hanya menyediakan simulasi transaksi. Aplikasi tidak memproses pembayaran atau uang sungguhan.
 
-Proyek ini menggunakan pendekatan **mobile-first** untuk mengutamakan kenyamanan pengguna perangkat mobile. Navigasi utama ditempatkan di bagian bawah layar agar mudah dijangkau, kartu layanan disusun dalam dua kolom, dan formulir dibuat ringkas. Layout juga dirancang responsif agar tetap nyaman digunakan pada tablet maupun desktop.
+## Daftar Isi
 
-## Cara Menjalankan
+- [Tentang Nuvora](#tentang-nuvora)
+- [Screenshot Aplikasi](#screenshot-aplikasi)
+- [Fokus Desain](#fokus-desain)
+- [Teknologi yang Digunakan](#teknologi-yang-digunakan)
+- [Fitur Aplikasi](#fitur-aplikasi)
+- [Struktur dan Arsitektur Aplikasi](#struktur-dan-arsitektur-aplikasi)
+- [Cara Menjalankan](#cara-menjalankan)
+- [Data Uji](#data-uji)
+- [Demo Aplikasi](#demo-aplikasi)
+- [Pengujian Aplikasi](#pengujian-aplikasi)
+- [Library Eksternal](#library-eksternal)
+- [Batasan Aplikasi](#batasan-aplikasi)
 
-1. Unduh dan ekstrak ZIP proyek.
-2. Buka folder proyek Nuvora.
-3. Klik dua kali file `index.html` atau buka file tersebut melalui browser.
-4. Tidak perlu instalasi package maupun backend.
+## Tentang Nuvora
 
-**Catatan:** Koneksi internet diperlukan untuk memuat Google Fonts dan library yang digunakan melalui CDN, seperti Tailwind CSS, Font Awesome, QRCode.js, jsPDF, dan Chart.js.
-
-## Fitur yang Diimplementasikan
-
-- **Dashboard:** saldo simulasi, akses cepat layanan, banner informasi, statistik pengeluaran berdasarkan kategori transaksi berhasil, dan aktivitas terbaru.
-- **Pembayaran tagihan:** simulasi tagihan PLN, PDAM, internet, serta seminar/event menggunakan data dummy dan validasi input.
-- **SPP dan biaya kuliah:** pencarian berdasarkan NIM, daftar cicilan, pemilihan beberapa cicilan, perhitungan total otomatis, dan penyimpanan status pembayaran.
-- **Pulsa dan paket data:** pilihan enam provider (Telkomsel, XL, Indosat, Tri, Smartfren, dan Axis), pilihan nominal, nominal custom Rp5.000–Rp500.000, validasi nomor, serta pemeriksaan prefix provider.
-- **Metode pembayaran simulasi:** Virtual Account (BCA, BNI, Mandiri, dan BRI), QRIS simulasi dengan countdown lima menit, serta teller/kasir.
-- **Alur pembayaran:** loading state, konfirmasi pembayaran, instruksi pembayaran, notifikasi, dan bukti transaksi yang dapat dicetak sebagai PDF.
-- **Riwayat transaksi:** daftar transaksi, filter status, dan fitur hapus riwayat.
-- **Pusat bantuan/FAQ:** panduan penggunaan layanan, pembayaran, SPP, pulsa, dan informasi keamanan simulasi.
-- **Penyimpanan lokal:** riwayat transaksi, status cicilan SPP, dan preferensi tema disimpan menggunakan `localStorage`.
-- **Tampilan responsif:** pendekatan mobile-first, navigasi bawah pada perangkat mobile, serta dukungan mode gelap.
+Nuvora menggabungkan beberapa kebutuhan pembayaran dalam satu antarmuka, yaitu pembayaran tagihan, biaya pendidikan, pulsa, dan paket data. Pengguna dapat mencoba alur pengecekan tagihan, memilih layanan, melihat rincian pembayaran, menjalankan simulasi pembayaran, serta melihat riwayat transaksi.
 
 ## Screenshot Aplikasi
 
-Tambahkan screenshot asli aplikasi pada folder `assets/screenshots/` dengan nama file berikut.
+Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nama file berikut. Gambar akan tampil setelah file screenshot tersebut tersedia di repository.
 
 ### Tampilan Desktop
 
-![Dashboard Nuvora Desktop] 
-(assets/dashboard.png)
-
+![Dashboard Nuvora - Desktop](assets/screenshots/dashboard-desktop.png)
 
 ### Tampilan Mobile
 
-![Dashboard Nuvora Mobile]
-(assets/screenshots/dashboard-mobile.png)
+![Dashboard Nuvora - Mobile](assets/screenshots/dashboard-mobile.png)
 
-> Pastikan file `dashboard-desktop.png` dan `dashboard-mobile.png` sudah dimasukkan ke folder tersebut agar gambar tampil di README.
+## Fokus Desain
+
+Proyek ini menggunakan pendekatan **mobile-first** untuk mengutamakan kenyamanan pengguna perangkat mobile. Navigasi utama ditempatkan di bagian bawah layar agar mudah dijangkau, kartu layanan disusun dalam grid, dan formulir dibuat ringkas. Layout juga dirancang responsif agar tetap nyaman digunakan pada tablet maupun desktop.
+
+Antarmuka menggunakan identitas visual Nuvora dengan warna utama teal, komponen berbentuk kartu, serta pilihan tema terang dan gelap.
+
+## Teknologi yang Digunakan
+
+- **HTML5** — menyusun struktur dan elemen halaman aplikasi.
+- **CSS3** — mengatur tampilan, layout, responsivitas, dan tema.
+- **JavaScript ES6+** — menangani interaksi pengguna, validasi, dan logika simulasi transaksi.
+- **LocalStorage** — menyimpan data tertentu pada browser, seperti riwayat transaksi, status pembayaran SPP, saldo simulasi, dan preferensi tema.
+- **Git dan GitHub** — mengelola versi serta menyimpan source code proyek.
+- **GitHub Pages** — mempublikasikan aplikasi agar dapat diakses melalui browser.
+
+## Fitur Aplikasi
+
+- **Dashboard:** menampilkan saldo simulasi, akses cepat layanan, informasi, statistik pengeluaran, dan aktivitas terbaru.
+- **Pembayaran tagihan:** simulasi pengecekan tagihan PLN, PDAM, internet, serta seminar/event menggunakan data dummy dan validasi input.
+- **SPP dan biaya kuliah:** pencarian data berdasarkan NIM, daftar cicilan, pemilihan beberapa cicilan, perhitungan total otomatis, dan penyimpanan status pembayaran.
+- **Pulsa dan paket data:** pilihan provider Telkomsel, XL, Indosat, Tri, Smartfren, dan Axis; pilihan nominal pulsa; nominal custom Rp5.000–Rp500.000; serta pilihan paket data.
+- **Metode pembayaran simulasi:** Virtual Account (BCA, BNI, Mandiri, dan BRI), QRIS simulasi dengan hitung mundur, serta teller/kasir.
+- **Alur pembayaran:** konfirmasi transaksi, instruksi pembayaran, indikator proses, notifikasi, dan bukti transaksi yang dapat dicetak sebagai PDF.
+- **Saldo simulasi:** saldo berkurang setelah simulasi pembayaran berhasil.
+- **Riwayat transaksi:** menampilkan transaksi yang tersimpan, filter riwayat, dan pengelolaan riwayat.
+- **Pusat bantuan/FAQ:** informasi penggunaan layanan dan penjelasan mengenai simulasi.
+- **Tampilan responsif:** layout mobile-first, navigasi bawah pada perangkat mobile, dan dukungan mode gelap.
+
+## Struktur dan Arsitektur Aplikasi
+
+Aplikasi menggunakan pendekatan **frontend-only**. Kode dipisahkan ke dalam beberapa file berdasarkan tanggung jawabnya:
+
+- `index.html` — struktur halaman dan elemen antarmuka.
+- `styles.css` — desain visual, layout, dan responsive design.
+- `data.js` — data dummy layanan, nominal, paket, dan data pengujian.
+- `app.js` — logika interaksi, validasi input, simulasi pembayaran, riwayat, dan penyimpanan lokal.
+
+Seluruh logika utama berjalan pada sisi client di browser. Proyek ini tidak menggunakan backend atau database server.
+
+## Cara Menjalankan
+
+### Menjalankan secara lokal
+
+1. Unduh atau clone repository Nuvora.
+2. Buka folder proyek.
+3. Pastikan file `index.html`, `styles.css`, `data.js`, dan `app.js` berada pada struktur folder yang benar.
+4. Buka `index.html` melalui browser. Jika tersedia, kamu juga dapat menggunakan ekstensi server lokal pada editor kode.
+5. Pastikan koneksi internet aktif untuk memuat font dan library eksternal melalui CDN.
+
+Tidak diperlukan instalasi package atau konfigurasi backend untuk menjalankan versi frontend ini.
 
 ## Data Uji
 
-Data berikut dapat digunakan untuk mencoba fitur simulasi.
+Gunakan data berikut untuk mencoba fitur simulasi.
 
 ### Tagihan PLN
 
@@ -90,56 +131,44 @@ Data berikut dapat digunakan untuk mencoba fitur simulasi.
 - Smartfren: `088812345678`
 - Axis: `083812345678`
 
-## Struktur Folder
-
-```text
-nuvora-app/
-├── index.html
-├── styles.css
-├── data.js
-├── app.js
-├── README.md
-└── assets/
-    └── screenshots/
-        ├── dashboard-desktop.png
-        └── dashboard-mobile.png
-```
-
 ## Demo Aplikasi
 
-Jika aplikasi belum di-deploy, jalankan secara lokal dengan membuka file `index.html` melalui browser.
+**Link demo:** [Nuvora — GitHub Pages](https://syafaauliya.github.io/UAS-Pemgrograman-Web-Nuvora/)
 
-Jika sudah di-deploy ke GitHub Pages atau Netlify, cantumkan tautan publik aplikasi di bawah ini:
+**Repository:** [UAS-Pemrograman-Web-Nuvora](https://github.com/syafaauliya/UAS-Pemrograman-Web-Nuvora)
 
-**Link demo:** https://syafaauliya.github.io/UAS-Pemgrograman-Web-Nuvora/
+## Pengujian Aplikasi
 
-## Video Demo (Opsional)
+Berikut skenario pengujian manual yang dapat digunakan untuk memeriksa fungsi aplikasi. Tandai hasil pengujian setelah skenario benar-benar dijalankan.
 
-Video demo berdurasi sekitar **2–5 menit** dapat digunakan untuk memperlihatkan alur utama aplikasi. Rekomendasi isi video:
+| No. | Skenario pengujian | Hasil yang diharapkan |
+|---:|---|---|
+| 1 | Membuka aplikasi dan berpindah menu | Halaman/menu yang dipilih tampil dengan benar. |
+| 2 | Memasukkan ID pelanggan yang valid | Data tagihan simulasi ditampilkan jika ID tersedia. |
+| 3 | Memasukkan ID pelanggan yang tidak valid | Pesan validasi atau data tidak ditemukan ditampilkan. |
+| 4 | Memasukkan NIM yang tersedia | Informasi mahasiswa dan daftar tagihan ditampilkan. |
+| 5 | Memilih nominal pulsa atau paket data | Pilihan terpilih dan total pembayaran diperbarui. |
+| 6 | Memasukkan nomor HP dengan provider yang tidak sesuai | Aplikasi menampilkan pesan validasi provider. |
+| 7 | Menyelesaikan simulasi pembayaran | Transaksi tercatat dan saldo simulasi berkurang sesuai total transaksi. |
+| 8 | Memuat ulang halaman | Data yang disimpan di LocalStorage tetap tersedia pada browser yang sama. |
+| 9 | Mengganti tema terang dan gelap | Warna antarmuka berubah dan komponen tetap dapat digunakan. |
+| 10 | Membuka aplikasi pada ukuran layar berbeda | Layout tetap terbaca dan dapat digunakan pada mobile maupun desktop. |
 
-1. Perkenalkan Nuvora dan tampilkan Dashboard (sekitar 30 detik).
-2. Cek salah satu tagihan dan tampilkan detailnya (sekitar 45 detik).
-3. Tunjukkan simulasi pembayaran menggunakan QRIS atau Virtual Account hingga bukti transaksi muncul (sekitar 60 detik).
-4. Cari data mahasiswa menggunakan NIM dan pilih cicilan SPP (sekitar 60 detik).
-5. Tunjukkan pembelian pulsa atau paket data beserta validasi provider (sekitar 45 detik).
-6. Buka riwayat transaksi, muat ulang halaman untuk menunjukkan penyimpanan lokal, dan perlihatkan mode gelap (sekitar 30 detik).
+## Library Eksternal
 
-**Link video demo:** Belum tersedia.
+Aplikasi memuat library eksternal melalui CDN sesuai kebutuhan implementasi:
 
-## Library CDN
+- **Google Fonts** — memuat keluarga font yang digunakan pada antarmuka.
+- **Font Awesome 6** — menyediakan ikon antarmuka.
+- **QRCode.js** — menghasilkan QR untuk kebutuhan simulasi.
+- **jsPDF** — menghasilkan bukti transaksi dalam format PDF.
+- **Chart.js** — menampilkan visualisasi statistik pengeluaran.
+- **Tailwind CSS** — tersedia melalui CDN apabila digunakan oleh halaman aplikasi.
 
-Aplikasi menggunakan library berikut melalui CDN:
+QR yang ditampilkan bukan QR pembayaran sungguhan. Virtual Account, kode kasir, dan instruksi pembayaran juga hanya untuk demonstrasi.
 
-- Tailwind CSS
-- Font Awesome 6
-- QRCode.js
-- jsPDF
-- Chart.js
-
-QRCode.js digunakan untuk membuat QR simulasi, bukan QR pembayaran nyata. jsPDF digunakan untuk menghasilkan bukti transaksi dalam format PDF, sedangkan Chart.js digunakan untuk menampilkan statistik pengeluaran pada Dashboard.
-
-## Catatan dan Batasan
+## Batasan Aplikasi
 
 Nuvora merupakan proyek frontend untuk pembelajaran dan demonstrasi. Aplikasi tidak terhubung ke bank, PLN, PDAM, operator seluler, maupun sistem kampus. Nomor pelanggan, NIM, saldo, tagihan, Virtual Account, QRIS, kode kasir, dan transaksi yang ditampilkan merupakan data simulasi. **Tidak ada uang sungguhan yang diproses.**
 
-Riwayat transaksi, status cicilan SPP, dan preferensi tema disimpan pada `localStorage` browser di perangkat yang digunakan. Data tersebut tidak otomatis tersinkronisasi ke perangkat lain.
+Data yang disimpan melalui `localStorage` hanya tersedia pada browser dan perangkat yang digunakan. Data tidak otomatis tersinkronisasi ke perangkat lain, dan dapat hilang apabila penyimpanan browser dihapus. Karena aplikasi tidak menggunakan backend, data simulasi tidak boleh dianggap sebagai catatan pembayaran resmi.
