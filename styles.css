@@ -409,101 +409,292 @@ input:focus,select:focus{border-color:#2aa99b;box-shadow:0 0 0 3px rgba(15,118,1
   }
 }
 
+/* =========================================================
+   NUVORA — DARK MODE GLOBAL REFINEMENT
+   Seluruh komponen mengikuti palet lavender gelap + aksen teal.
+   Hanya aktif ketika body memiliki class .dark.
+   ========================================================= */
+body.dark {
+  --ink: #f2edf8;
+  --text: #f2edf8;
+  --muted: #b7acc5;
+  --paper: #211b2c;
+  --card: #332940;
+  --surface: #332940;
+  --line: #51435f;
+  --primary: #2dd4bf;
+  --green: #0f9b8e;
+  --green2: #5eead4;
+  --mint: #24453f;
+  --shadow: 0 12px 30px rgba(0,0,0,.20);
+  background: #1d1727;
+  color: var(--ink);
+}
 
-/* FIX NUVORA: nominal pulsa tidak ikut meregang mengikuti input nominal sendiri */
-.amount-grid {
-  align-items: start;
-  grid-auto-rows: max-content;
+body.dark .app-shell,
+body.dark .view {
+  background: var(--paper);
+  color: var(--ink);
 }
-.amount-grid .amount-option {
-  align-self: start;
-  height: 48px;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+
+/* Header, navigasi, dan permukaan utama */
+body.dark .topbar,
+body.dark .bottom-nav {
+  background: rgba(45,37,58,.97);
+  border-color: #51435f;
+  color: var(--ink);
 }
-.amount-grid .amount-option:active { transform: scale(.98); }
-.amount-grid .custom-amount-wrap {
-  align-self: start;
-  min-width: 0;
-  grid-column: auto;
+body.dark .brand,
+body.dark .profile-chip,
+body.dark .welcome-row h1,
+body.dark .page-heading h1,
+body.dark .section-heading h2,
+body.dark .form-title h2,
+body.dark .modal h2,
+body.dark .chart-heading h2 {
+  color: var(--ink);
 }
-.dark .amount-grid .amount-option {
+body.dark .brand small,
+body.dark .muted,
+body.dark .form-title p,
+body.dark .helper-text,
+body.dark .modal-sub,
+body.dark .recent-info small,
+body.dark .history-info small {
+  color: var(--muted);
+}
+body.dark .icon-btn,
+body.dark .modal-close {
+  background: #443650;
+  color: #e9e1f2;
+}
+body.dark .nav-item { color: #a99db8; }
+body.dark .nav-item.active,
+body.dark .nav-main small { color: #5eead4; }
+
+/* Dashboard, kartu layanan, promo, dan daftar transaksi */
+body.dark .service-tile,
+body.dark .recent-item,
+body.dark .history-item,
+body.dark .form-card,
+body.dark .history-chart-card,
+body.dark .faq-item,
+body.dark .faq-contact {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+body.dark .service-tile b,
+body.dark .recent-info b,
+body.dark .history-info b,
+body.dark .recent-price,
+body.dark .history-price,
+body.dark .faq-item summary,
+body.dark .faq-contact b {
+  color: var(--ink);
+}
+body.dark .service-tile small,
+body.dark .faq-item p,
+body.dark .faq-contact p { color: var(--muted); }
+body.dark .service-icon.mint,
+body.dark .service-icon.lilac,
+body.dark .recent-icon,
+body.dark .history-icon,
+body.dark .avatar,
+body.dark .mini-avatar,
+body.dark .help-icon,
+body.dark .faq-contact > span {
+  background: #24453f;
+  color: #5eead4;
+  border-color: #51435f;
+}
+body.dark .promo-card,
+body.dark .faq-welcome {
+  background: linear-gradient(120deg,#342b43,#293b3a);
+  border: 1px solid #51435f;
+  color: var(--ink);
+}
+body.dark .promo-card h3,
+body.dark .promo-card p,
+body.dark .promo-label,
+body.dark .faq-welcome b,
+body.dark .faq-welcome p { color: var(--ink); }
+body.dark .promo-art { color: #5b9f98; }
+body.dark .promo-art b { background: #3f354e; color: #5eead4; }
+
+/* Form, input, dropdown, tabs, dan tombol pilihan */
+body.dark label,
+body.dark .method-title { color: #d5cadd; }
+body.dark input,
+body.dark select,
+body.dark textarea,
+body.dark .bank-select {
+  background: #2b2336;
+  color: #f2edf8;
+  border-color: #5a4a69;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder { color: #a99db8; opacity: 1; }
+body.dark input:focus,
+body.dark select:focus,
+body.dark textarea:focus,
+body.dark .bank-select:focus {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45,212,191,.13);
+}
+body.dark .category-tab,
+body.dark .provider,
+body.dark .method,
+body.dark .amount-option,
+body.dark .package-option,
+body.dark .payment-choice,
+body.dark .secondary-btn {
   background: #392f49;
-  color: #f0eaf7;
-  border-color: #58466d;
+  color: #eee8f5;
+  border-color: #58496a;
 }
-.dark .amount-grid .amount-option.selected {
-  background: rgba(45, 212, 191, .18);
-  color: #7fffea;
-  border: 2px solid #2dd4bf;
-  box-shadow: 0 0 0 2px rgba(45, 212, 191, .10);
-}
-.dark .amount-grid .custom-amount-input {
-  background: #392f49;
-  border-color: #58466d;
-}
-.dark .amount-grid .custom-amount-input input {
-  color: #f0eaf7;
-}
-.dark .amount-grid .custom-amount-input input::placeholder {
-  color: #b0a5bd;
-  opacity: 1;
-}
-
-/* =================================
-   NUVORA - PAYMENT METHOD DARK MODE
-   ================================= */
-
-body.dark .payment-choice {
-    position: relative;
-    background: #392f49;
-    border: 1px solid #58466d;
-    border-radius: 14px;
-    transition: all 0.2s ease;
-}
-
-body.dark .payment-choice:hover {
-    border-color: #2dd4bf;
-    background: #403650;
-}
-
+body.dark .category-tab.selected,
+body.dark .provider.selected,
+body.dark .method.selected,
+body.dark .amount-option.selected,
+body.dark .package-option.selected,
 body.dark .payment-choice.selected {
-    background: rgba(45, 212, 191, 0.16) !important;
-    border: 2px solid #2dd4bf !important;
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.10),
-                0 6px 18px rgba(45, 212, 191, 0.10);
-    transform: translateY(-2px);
+  background: rgba(45,212,191,.15) !important;
+  border: 1.5px solid #2dd4bf !important;
+  color: #75f3df !important;
+  box-shadow: 0 0 0 2px rgba(45,212,191,.08);
 }
-
-body.dark .payment-choice.selected b {
-    color: #5eead4;
+body.dark .choice-switch,
+body.dark .filter-pills,
+body.dark .topup-preview {
+  background: #3b304d;
+  color: var(--muted);
 }
-
-body.dark .payment-choice.selected small {
-    color: #d2c8df;
+body.dark .choice-switch button,
+body.dark .filter-pills button { color: #b7acc5; }
+body.dark .choice-switch button.selected,
+body.dark .filter-pills button.selected {
+  background: #51435f;
+  color: #75f3df;
 }
+body.dark .topup-preview b { color: #75f3df; }
+body.dark .custom-amount-input {
+  background: #2b2336;
+  border-color: #5a4a69;
+}
+body.dark .custom-amount-input span { color: #5eead4; }
+body.dark .custom-amount-hint { color: #b7acc5; }
 
+/* Hasil tagihan, SPP, status, dan tabel informasi */
+body.dark .bill-result,
+body.dark .spp-box {
+  background: #332940 !important;
+  color: #f2edf8;
+  border: 1px solid #58496a;
+  box-shadow: var(--shadow);
+}
+body.dark .bill-result h3,
+body.dark .spp-box h3 { color: #f2edf8; }
+body.dark .bill-result .detail-row,
+body.dark .spp-box .detail-row,
+body.dark .spp-row {
+  border-bottom-color: #51435f !important;
+}
+body.dark .bill-result .detail-row span,
+body.dark .spp-box .detail-row span { color: #b7acc5; }
+body.dark .bill-result .detail-row b,
+body.dark .spp-box .detail-row b { color: #eee8f5; }
+body.dark .bill-result .total-row,
+body.dark .spp-box .total-row { color: #f2edf8; }
+body.dark .bill-result .total-row b,
+body.dark .spp-box .total-row b { color: #5eead4; }
+body.dark .status {
+  background: #59472d;
+  color: #f5cd79;
+}
+body.dark .status.paid {
+  background: #174b43;
+  color: #75f3df;
+}
+body.dark .empty-state {
+  background: #332940;
+  color: #b7acc5;
+  border-color: #58496a;
+}
+body.dark .empty-state b { color: #f2edf8; }
+body.dark .spp-row small { color: #b7acc5 !important; }
+
+/* Modal pembayaran, pilihan metode, instruksi, dan struk */
+body.dark .modal {
+  background: #332940;
+  color: #f2edf8;
+  border: 1px solid #51435f;
+}
+body.dark .modal .detail-row { border-bottom-color: #51435f; }
+body.dark .modal .detail-row span { color: #b7acc5; }
+body.dark .modal .detail-row b { color: #f2edf8; }
+body.dark .payment-choice {
+  position: relative;
+  background: #392f49;
+  border: 1px solid #58496a;
+  color: #f2edf8;
+  transition: background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body.dark .payment-choice.selected {
+  background: rgba(45,212,191,.16) !important;
+  border: 2px solid #2dd4bf !important;
+  box-shadow: 0 0 0 3px rgba(45,212,191,.10),0 6px 18px rgba(45,212,191,.08);
+}
+body.dark .payment-choice.selected b { color: #75f3df; }
+body.dark .payment-choice.selected small { color: #d5cadd; }
 body.dark .payment-choice.selected::after {
-    content: "✓";
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 23px;
-    height: 23px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #0f766e;
-    color: white;
-    font-size: 13px;
-    font-weight: 800;
+  content: "✓";
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
 }
+body.dark .payment-choice.selected > div { padding-right: 26px; }
+body.dark .payment-code { background: #3b304d; }
+body.dark .payment-code strong,
+body.dark .receipt-total { color: #5eead4; }
+body.dark .receipt h2,
+body.dark .receipt-number { color: #f2edf8; }
+body.dark .receipt-check { background: #24453f; color: #5eead4; }
+body.dark .secondary-btn { background: #392f49; color: #f2edf8; }
 
-body.dark .payment-choice.selected > div {
-    padding-right: 25px;
+/* Chart, FAQ, divider, toast, dan elemen tambahan */
+body.dark .history-chart-card { background: #332940; border-color: #58496a; }
+body.dark .chart-heading h2,
+body.dark .chart-total { color: #5eead4; }
+body.dark .chart-heading .muted,
+body.dark .chart-legend span,
+body.dark .chart-empty { color: #b7acc5; }
+body.dark .faq-welcome { background: linear-gradient(120deg,#342b43,#293b3a); border-color: #51435f; }
+body.dark .faq-item { background: #332940; border-color: #51435f; }
+body.dark .faq-item summary { color: #f2edf8; }
+body.dark .faq-item p { color: #b7acc5; }
+body.dark .spp-divider { color: #b7acc5; }
+body.dark .spp-divider::before,
+body.dark .spp-divider::after { background: #51435f; }
+body.dark .toast { background: #51435f; color: #fff; border: 1px solid #665675; }
+body.dark .field-error,
+body.dark .danger-text { color: #f3a6bd; }
+body.dark button:disabled { opacity: .48; }
+
+/* Responsif: dark mode tidak mengubah ukuran atau susunan komponen */
+@media (prefers-reduced-motion: reduce) {
+  body.dark .payment-choice,
+  body.dark .service-tile,
+  body.dark .package-option { transition: none; }
 }
