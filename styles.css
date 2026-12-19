@@ -453,3 +453,57 @@ input:focus,select:focus{border-color:#2aa99b;box-shadow:0 0 0 3px rgba(15,118,1
   color: #b0a5bd;
   opacity: 1;
 }
+
+/* =================================
+   NUVORA - PAYMENT METHOD DARK MODE
+   ================================= */
+
+body.dark .payment-choice {
+    position: relative;
+    background: #392f49;
+    border: 1px solid #58466d;
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+body.dark .payment-choice:hover {
+    border-color: #2dd4bf;
+    background: #403650;
+}
+
+body.dark .payment-choice.selected {
+    background: rgba(45, 212, 191, 0.16) !important;
+    border: 2px solid #2dd4bf !important;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.10),
+                0 6px 18px rgba(45, 212, 191, 0.10);
+    transform: translateY(-2px);
+}
+
+body.dark .payment-choice.selected b {
+    color: #5eead4;
+}
+
+body.dark .payment-choice.selected small {
+    color: #d2c8df;
+}
+
+body.dark .payment-choice.selected::after {
+    content: "✓";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0f766e;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.dark .payment-choice.selected > div {
+    padding-right: 25px;
+}
