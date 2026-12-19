@@ -1,4 +1,4 @@
-# Nuvora — Satu Tempat, Semua Pembayaran.
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/f68b092d-2eba-4d1f-965d-f1fc39609032" /># Nuvora — Satu Tempat, Semua Pembayaran.
 
 **Nuvora** adalah aplikasi web frontend untuk simulasi pembayaran tagihan rutin, biaya kuliah, pulsa, dan paket data. Aplikasi ini dibuat sebagai proyek pembelajaran dengan tampilan modern, sederhana, dan responsif.
 
@@ -29,11 +29,54 @@ Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nam
 
 ### Tampilan Desktop
 
-![Dashboard Nuvora - Desktop](assets/screenshots/dashboard-desktop.png)
+[Dashboard]
+<img width="1918" height="1022" alt="image" src="https://github.com/user-attachments/assets/6f86e678-9463-4a12-8f7f-e1d7fe5ab7cf" />
+
+[Tagihan - Listrik]
+<img width="1910" height="967" alt="image" src="https://github.com/user-attachments/assets/b759f6f3-7ce7-45c6-b959-b9d0b4588e8c" />
+
+[Cek Tagihan]
+<img width="1900" height="962" alt="image" src="https://github.com/user-attachments/assets/27c336e3-b1fe-4808-a224-d3543f929676" />
+
+[Metode Pembayaran]
+<img width="1900" height="947" alt="image" src="https://github.com/user-attachments/assets/e391b184-183b-4d66-ba1b-176751af452d" />
+<img width="1892" height="983" alt="image" src="https://github.com/user-attachments/assets/1f3e799c-d608-4059-ad98-4600d4649f59" />
+<img width="1893" height="942" alt="image" src="https://github.com/user-attachments/assets/0b327232-24e1-405c-9605-f430aa2bd08a" />
+
+[Cetak Struk]
+<img width="535" height="867" alt="image" src="https://github.com/user-attachments/assets/ebf5214b-2685-483e-bca0-4e36a5e385ef" />
+
+[Riwayat Transaksi]
+<img width="1895" height="950" alt="image" src="https://github.com/user-attachments/assets/354c1c62-5ae3-498a-a127-eb25b292fe62" />
+
+[Statistik Transaksi]
+<img width="1893" height="941" alt="image" src="https://github.com/user-attachments/assets/35ca6701-59fc-4600-a637-5e0eb88a1243" />
+
 
 ### Tampilan Mobile
 
-![Dashboard Nuvora - Mobile](assets/screenshots/dashboard-mobile.png)
+![Dashboard]
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/edd8e372-4b1b-4fb3-b761-392e7c26c153" />
+
+[Tagihan - SPP]
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/65112232-e5da-4e09-9033-aff7938634b8" />
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/8e5624e8-21df-4d94-8843-9c2264816a86" />
+
+[Cek Tagihan]
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/f86487e5-7d52-49aa-ba68-8664081dafff" />
+
+[Metode Pembayaran]
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/d27a9cf9-cf44-4183-94fa-ad15c1f48732" />
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/c5ad7d88-f477-475b-a4e6-d41831e355f0" />
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/319c846d-f061-40f8-b8a3-41fa2ebbc88b" />
+
+[Riwayat Transaksi]
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/e51dad96-db02-4d20-888c-3f7b7c20cc83" />
+
+[Cetak Struk]
+<img width="736" height="1600" alt="WhatsApp Image 2026-12-19 at 23 57 25" src="https://github.com/user-attachments/assets/07fe6972-4dcd-4297-98dc-13b62ca1934c" />
+
+
 
 ## Fokus Desain
 
