@@ -410,152 +410,46 @@ input:focus,select:focus{border-color:#2aa99b;box-shadow:0 0 0 3px rgba(15,118,1
 }
 
 
-/* =========================================================
-   NUVORA — FIX TOP UP LAYOUT & DARK MODE
-   Menjaga ukuran komponen tetap konsisten pada light/dark mode.
-   ========================================================= */
-:root {
-  --surface: var(--card);
-  --text: var(--ink);
-  --primary: var(--green);
-}
-
-/* Pulsa: cegah kartu nominal meregang mengikuti tinggi input custom */
+/* FIX NUVORA: nominal pulsa tidak ikut meregang mengikuti input nominal sendiri */
 .amount-grid {
   align-items: start;
+  grid-auto-rows: max-content;
 }
-
-.amount-grid > .amount-option {
+.amount-grid .amount-option {
   align-self: start;
+  height: 48px;
   min-height: 48px;
-  height: auto;
-}
-
-.custom-amount-wrap {
-  min-width: 0;
-  align-self: center;
-  display: grid;
-  align-content: center;
-  gap: 7px;
-}
-
-.custom-amount-wrap label {
-  margin: 0;
-  line-height: 1.4;
-}
-
-.custom-amount-input {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.amount-grid .amount-option:active { transform: scale(.98); }
+.amount-grid .custom-amount-wrap {
+  align-self: start;
   min-width: 0;
-  min-height: 42px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--card);
+  grid-column: auto;
 }
-
-.custom-amount-input span {
-  flex: 0 0 auto;
-  color: var(--green);
-  font-weight: 800;
-}
-
-.custom-amount-input input {
-  min-width: 0;
-  width: 100%;
-  min-height: 38px;
-  padding: 6px 0;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
-  background: transparent;
-  color: var(--ink);
-}
-
-.custom-amount-input input:focus {
-  border: 0;
-  box-shadow: none;
-}
-
-.custom-amount-hint {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-/* Paket data tetap menggunakan kartu yang lebih tinggi */
-.amount-grid.package-grid {
-  align-items: stretch;
-}
-
-.amount-grid.package-grid > .package-option {
-  min-height: 132px;
-  height: auto;
-}
-
-/* Mode gelap: warna saja yang berubah, bukan ukuran dan susunan */
-body.dark {
-  --surface: #332940;
-  --text: #f0eaf7;
-  --primary: #2dd4bf;
-}
-
-body.dark .amount-option {
+.dark .amount-grid .amount-option {
   background: #392f49;
   color: #f0eaf7;
   border-color: #58466d;
 }
-
-body.dark .amount-option.selected {
-  background: rgba(45, 212, 191, .16);
+.dark .amount-grid .amount-option.selected {
+  background: rgba(45, 212, 191, .18);
   color: #7fffea;
-  border: 1px solid #2dd4bf;
-}
-
-body.dark .custom-amount-input {
-  background: #392f49;
-  border-color: #58466d;
-}
-
-body.dark .custom-amount-input input {
-  color: #f0eaf7;
-}
-
-body.dark .custom-amount-input input::placeholder {
-  color: #a99bb8;
-  opacity: 1;
-}
-
-body.dark .custom-amount-hint {
-  color: #b0a5bd;
-}
-
-body.dark .package-option {
-  background: #392f49;
-  color: #f0eaf7;
-  border-color: #58466d;
-}
-
-body.dark .package-option.selected {
-  background: rgba(45, 212, 191, .14);
   border: 2px solid #2dd4bf;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, .10);
 }
-
-body.dark .package-tag,
-body.dark .package-option strong {
-  color: #5eead4;
+.dark .amount-grid .custom-amount-input {
+  background: #392f49;
+  border-color: #58466d;
 }
-
-body.dark .package-quota,
-body.dark .package-name {
+.dark .amount-grid .custom-amount-input input {
   color: #f0eaf7;
 }
-
-/* Ponsel sangat kecil: input custom memakai satu baris penuh */
-@media (max-width: 360px) {
-  .custom-amount-wrap {
-    grid-column: 1 / -1;
-  }
+.dark .amount-grid .custom-amount-input input::placeholder {
+  color: #b0a5bd;
+  opacity: 1;
 }
