@@ -60,25 +60,57 @@ Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nam
 ### Tampilan Mobile
 
 [Dashboard]
+
+
+
+
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/edd8e372-4b1b-4fb3-b761-392e7c26c153" />
 
 [Tagihan - SPP]
+
+
+
+
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/65112232-e5da-4e09-9033-aff7938634b8" />
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/8e5624e8-21df-4d94-8843-9c2264816a86" />
 
 [Cek Tagihan]
+
+
+
+
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/f86487e5-7d52-49aa-ba68-8664081dafff" />
 
 [Metode Pembayaran]
+
+
+
+
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/d27a9cf9-cf44-4183-94fa-ad15c1f48732" />
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/c5ad7d88-f477-475b-a4e6-d41831e355f0" />
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/319c846d-f061-40f8-b8a3-41fa2ebbc88b" />
 
+[Cetak Struk]
+
+
+
+
+<img width="535" height="867" alt="Screenshot 2026-12-19 234921" src="https://github.com/user-attachments/assets/2a052839-49eb-48a8-8aca-6087c7143357" />
+
+
 [Riwayat Transaksi]
+
+
+
+
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/e51dad96-db02-4d20-888c-3f7b7c20cc83" />
 
-[Cetak Struk]
-<img width="535" height="867" alt="Screenshot 2026-12-19 234921" src="https://github.com/user-attachments/assets/2a052839-49eb-48a8-8aca-6087c7143357" />
+[Statistik Transaksi]
+
+
+
+
+<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/7eea0350-0c71-40a9-adc6-4dc471e8cba3" />
 
 
 
