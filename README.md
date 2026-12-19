@@ -25,8 +25,6 @@ Nuvora menggabungkan beberapa kebutuhan pembayaran dalam satu antarmuka, yaitu p
 
 ## Screenshot Aplikasi
 
-Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nama file berikut. Gambar akan tampil setelah file screenshot tersebut tersedia di repository.
-
 ### Tampilan Desktop
 
 [Dashboard]
@@ -216,6 +214,10 @@ Gunakan data berikut untuk mencoba fitur simulasi.
 **Link demo:** [Nuvora — GitHub Pages](https://syafaauliya.github.io/UAS-Pemgrograman-Web-Nuvora/)
 
 **Repository:** [UAS-Pemrograman-Web-Nuvora](https://github.com/syafaauliya/UAS-Pemrograman-Web-Nuvora)
+
+## Video Demo Singkat
+
+** Link Video:** https://youtu.be/opRmqzIn0WQ?si=dQOZfXTv0qxcRRA8
 
 ## Pengujian Aplikasi
 
