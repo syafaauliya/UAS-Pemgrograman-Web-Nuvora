@@ -59,7 +59,7 @@ Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nam
 
 ### Tampilan Mobile
 
-![Dashboard]
+[Dashboard]
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/edd8e372-4b1b-4fb3-b761-392e7c26c153" />
 
 [Tagihan - SPP]
