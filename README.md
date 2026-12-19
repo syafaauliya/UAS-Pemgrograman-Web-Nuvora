@@ -74,7 +74,8 @@ Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nam
 <img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/e51dad96-db02-4d20-888c-3f7b7c20cc83" />
 
 [Cetak Struk]
-<img width="736" height="1600" alt="WhatsApp Image 2026-12-19 at 23 57 25" src="https://github.com/user-attachments/assets/07fe6972-4dcd-4297-98dc-13b62ca1934c" />
+<img width="535" height="867" alt="Screenshot 2026-12-19 234921" src="https://github.com/user-attachments/assets/2a052839-49eb-48a8-8aca-6087c7143357" />
+
 
 
 
