@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Nuvora — simulasi pembayaran tagihan, kuliah, pulsa, dan paket data.">
+  <title>Nuvora — Satu Tempat, Semua Pembayaran.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- UI libraries via CDN: Tailwind CSS, Font Awesome 6, QRCode.js, jsPDF, Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Nuvora beranda" data-nav="home">
+        <span class="brand-mark">n<span>+</span></span>
+        <span>Nuvora<span class="brand-in">.</span><small>Satu Tempat, Semua Pembayaran.</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn help-icon" data-nav="faq" aria-label="Bantuan dan FAQ" title="Bantuan / FAQ">?</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">☼</button>
+        <button class="profile-chip" id="profileBtn" aria-label="Profil pengguna"><span class="avatar">S</span><span class="profile-name">Syafa</span></button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SABTU, 19 DESEMBER 2026</p><h1>Hai, Syafa! <span class="wave">✦</span></h1><p class="muted">Yuk, bayar tagihan, biaya kuliah, pulsa, dan paket data dalam satu tempat.</p></div>
+          <div class="mini-avatar">S</div>
+        </div>
+
+        <article class="balance-card">
+          <div class="balance-top"><span>Saldo simulasi kamu</span><span class="balance-pill">● AKTIF</span></div>
+          <div class="balance-amount" id="balanceAmount">Rp 5.500.000</div>
+          <div class="balance-bottom"><span>Dompet Nuvora</span><span>•••• 2048</span></div>
+          <div class="balance-orb orb-one"></div><div class="balance-orb orb-two"></div>
+        </article>
+
+        
+
+        <div class="section-heading"><div><p class="eyebrow">BAYAR JADI LEBIH MUDAH</p><h2>Yuk, selesaikan pembayaranmu!</h2></div><span class="sparkle">✳</span></div>
+        <div class="service-grid">
+          <button class="service-tile" data-nav="bills"><span class="service-icon mint">ϟ</span><b>Tagihan</b><small>PLN, air, Wi-Fi</small></button>
+          <button class="service-tile" data-nav="spp"><span class="service-icon lilac">▤</span><b>SPP Kuliah</b><small>Cicilan semester</small></button>
+          <button class="service-tile" data-nav="topup"><span class="service-icon peach">▰</span><b>Pulsa</b><small>Isi pulsa & data</small></button>
+          <button class="service-tile" data-nav="history"><span class="service-icon yellow">↗</span><b>Riwayat</b><small>Cek transaksi</small></button>
+        </div>
+
+        <article class="promo-card" style="margin-bottom: 18px;">
+          <div><span class="promo-label">NUVORA TIPS</span><h3>Satu tempat,<br>semua pembayaran.</h3><p>Bayar kapan saja lewat satu aplikasi.</p></div>
+          <div class="promo-art" aria-hidden="true"><span>♡</span><i>✦</i><b>Rp</b></div>
+        </article>
+
+        
+        <article class="history-chart-card">
+          <div class="chart-heading"><div><p class="eyebrow">RINGKASAN PENGELUARAN</p><h2>Statistik transaksi</h2><p class="muted">Total pengeluaran berdasarkan kategori transaksi berhasil.</p></div><span class="chart-icon"><i class="fa-solid fa-chart-column"></i></span></div>
+          <div class="chart-total" id="chartTotal">Rp0</div>
+          <div class="chart-wrap"><canvas id="expenseChart" role="img" aria-label="Grafik pengeluaran berdasarkan kategori"></canvas><p id="chartEmpty" class="chart-empty">Belum ada transaksi untuk ditampilkan. Selesaikan simulasi pembayaran terlebih dahulu.</p></div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </article>
+        <div class="section-heading compact"><div><p class="eyebrow">AKTIVITAS TERBARU</p><h2>Baru-baru ini</h2></div><button class="text-btn" data-nav="history">Lihat semua</button></div>
+        <div id="homeRecent" class="recent-list"></div>
+      </section>
+
+      <section class="view" id="view-bills">
+        <div class="page-heading"><p class="eyebrow">PEMBAYARAN RUTIN</p><h1>Bayar tagihan</h1><p class="muted">Pilih layanan dan cek tagihanmu dulu, ya.</p></div>
+        <div class="category-tabs" id="billCategories">
+          <button class="category-tab selected" data-category="pln">⚡ Listrik</button><button class="category-tab" data-category="pdam">💧 Air PDAM</button><button class="category-tab" data-category="internet">⌁ Internet</button><button class="category-tab" data-category="seminar">✳ Event</button>
+        </div>
+        <article class="form-card">
+          <div class="form-title"><span class="service-icon mint" id="billIcon">ϟ</span><div><h2 id="billTitle">Tagihan listrik</h2><p id="billHint">Masukkan nomor pelanggan PLN.</p></div></div>
+          <label for="customerId" id="customerLabel">ID pelanggan</label>
+          <div class="input-wrap"><input id="customerId" inputmode="numeric" autocomplete="off" placeholder="Contoh: 123456789012"><button class="paste-btn" id="clearCustomer" type="button">Hapus</button></div>
+          <p class="field-error" id="billError" role="alert"></p>
+          <p class="helper-text" id="billExample">Contoh ID pelanggan: <b>123456789012</b></p>
+          <button class="primary-btn full" id="checkBillBtn">Cek Tagihan <span>→</span></button>
+        </article>
+        <div id="billResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-spp">
+        <div class="page-heading"><p class="eyebrow">URUSAN KAMPUS</p><h1>SPP & kuliah</h1><p class="muted">Cek cicilan semester dan pilih yang mau dibayar.</p></div>
+        <article class="form-card">
+          <div class="form-title"><span class="service-icon lilac">▤</span><div><h2>Cari tagihan mahasiswa</h2><p>Gunakan NIM terdaftar pada data simulasi.</p></div></div>
+          <label for="nimInput">Nomor Induk Mahasiswa (NIM)</label>
+          <input id="nimInput" inputmode="numeric" maxlength="12" placeholder="Masukkan 12 digit NIM">
+          <p class="field-error" id="nimError" role="alert"></p>
+          <button class="primary-btn full" id="checkSppBtn">Lihat tagihan semester <span>→</span></button>
+          <p class="helper-text">Contoh NIM: <b>202310001001</b>, <b>202310001002</b>, atau <b>202310001003</b>.</p>
+        </article>
+        <div id="sppResult" class="result-area"></div>
+        <div class="spp-divider"><span>ATAU CARI LANGSUNG</span></div>
+        <article class="form-card">
+          <div class="form-title"><span class="service-icon mint"><i class="fa-solid fa-receipt"></i></span><div><h2>Cari menggunakan kode tagihan</h2><p>Masukkan nomor tagihan yang tertera pada informasi pembayaran.</p></div></div>
+          <label for="billCodeInput">Nomor Tagihan (Kode Tagihan)</label>
+          <input id="billCodeInput" inputmode="numeric" maxlength="15" placeholder="Masukkan 15 digit kode tagihan">
+          <p class="field-error" id="billCodeError" role="alert"></p>
+          <button class="primary-btn full" id="checkBillCodeBtn">Cek Kode Tagihan <span>→</span></button>
+          <p class="helper-text">Contoh kode: <b>986248962486438</b></p>
+        </article>
+        <div id="billCodeResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-topup">
+        <div class="page-heading"><p class="eyebrow">TETAP TERHUBUNG</p><h1>Pulsa & paket data</h1><p class="muted">Isi ulang tanpa drama, tinggal beberapa tap.</p></div>
+        <article class="form-card">
+          <label>Pilih provider</label>
+          <div class="provider-grid" id="providerGrid">
+            <button class="provider selected" data-provider="Telkomsel"><span class="provider-logo tsel">t</span><b>Telkomsel</b></button>
+            <button class="provider" data-provider="XL"><span class="provider-logo xl">XL</span><b>XL</b></button>
+            <button class="provider" data-provider="Indosat"><span class="provider-logo indo">IM3</span><b>Indosat</b></button>
+            <button class="provider" data-provider="Tri"><span class="provider-logo tri">3</span><b>Tri</b></button>
+            <button class="provider" data-provider="Smartfren"><span class="provider-logo smart">SF</span><b>Smartfren</b></button>
+            <button class="provider" data-provider="Axis"><span class="provider-logo axis">AX</span><b>Axis</b></button>
+          </div>
+          <label for="phoneInput">Nomor handphone</label>
+          <input id="phoneInput" inputmode="numeric" maxlength="13" placeholder="08xxxxxxxxxx">
+          <p class="field-error" id="phoneError" role="alert"></p>
+          <div class="choice-switch"><button class="selected" data-topup-type="pulsa">Pulsa</button><button data-topup-type="data">Paket data</button></div>
+          <label id="topupOptionLabel">Pilih nominal pulsa</label>
+          <div class="amount-grid" id="amountGrid"></div>
+          <p class="field-error" id="topupError" role="alert"></p>
+          <div class="topup-preview" id="topupPreview"><span>Harga pilihan</span><b>Pilih nominal dulu</b></div>
+          <button class="primary-btn full" id="topupContinue">Lanjutkan <span>→</span></button>
+        </article>
+      </section>
+
+
+      <section class="view" id="view-faq">
+        <div class="page-heading"><p class="eyebrow">KAMI SIAP MEMBANTU</p><h1>Pusat bantuan</h1><p class="muted">Temukan jawaban dari pertanyaan yang sering ditanyakan tentang Nuvora.</p></div>
+        <article class="faq-welcome">
+          <div class="faq-bubble">♡</div>
+          <div><b>Hai, ada yang bisa kami bantu?</b><p>Berikut panduan singkat menggunakan layanan Nuvora.</p></div>
+        </article>
+        <div class="faq-group">
+          <p class="eyebrow">PEMBAYARAN TAGIHAN</p>
+          <details class="faq-item"><summary>Bagaimana cara mengecek tagihan?</summary><p>Buka menu Tagihan, pilih jenis layanan (Listrik, Air PDAM, Internet, atau Event), masukkan nomor pelanggan atau kode registrasi, lalu tekan tombol Cek Tagihan. Gunakan nomor contoh yang tersedia di README untuk mencoba simulasi.</p></details>
+          <details class="faq-item"><summary>Metode pembayaran apa saja yang tersedia?</summary><p>Nuvora menyediakan tiga metode simulasi: Virtual Account (BCA, BNI, Mandiri, dan BRI), QRIS, serta Teller/Kasir. Tidak ada uang sungguhan yang diproses.</p></details>
+          <details class="faq-item"><summary>Apakah nomor VA dan QRIS bisa digunakan untuk membayar sungguhan?</summary><p>Tidak. Nomor Virtual Account, QRIS, dan kode kasir hanya dibuat untuk demonstrasi frontend. Jangan mengirim uang ke nomor atau kode tersebut.</p></details>
+        </div>
+        <div class="faq-group">
+          <p class="eyebrow">SPP & BIAYA KULIAH</p>
+          <details class="faq-item"><summary>Bagaimana cara melihat cicilan SPP?</summary><p>Buka menu SPP, masukkan NIM 12 digit yang tersedia pada data simulasi, lalu tekan Lihat Tagihan Semester. Kamu dapat memilih beberapa cicilan yang belum lunas sekaligus.</p></details>
+          <details class="faq-item"><summary>Apakah status cicilan yang sudah dibayar akan tersimpan?</summary><p>Ya. Status cicilan dan riwayat transaksi disimpan di LocalStorage browser pada perangkat yang sedang digunakan. Data tidak otomatis tersinkron ke perangkat lain.</p></details>
+        </div>
+        <div class="faq-group">
+          <p class="eyebrow">PULSA & PAKET DATA</p>
+          <details class="faq-item"><summary>Provider apa saja yang tersedia?</summary><p>Telkomsel, XL, Indosat, Tri, Smartfren, dan Axis. Pastikan prefix nomor HP sesuai dengan provider yang dipilih.</p></details>
+          <details class="faq-item"><summary>Bisakah mengisi nominal pulsa sendiri?</summary><p>Bisa. Pilih nominal yang tersedia atau masukkan nominal custom antara Rp5.000 sampai Rp500.000.</p></details>
+        </div>
+        <div class="faq-group">
+          <p class="eyebrow">AKUN & DATA</p>
+          <details class="faq-item"><summary>Di mana saya bisa melihat bukti pembayaran?</summary><p>Setelah simulasi pembayaran berhasil, bukti transaksi akan muncul. Kamu dapat mencetak struk atau melihat transaksi kembali melalui menu Riwayat.</p></details>
+          <details class="faq-item"><summary>Bagaimana cara menghapus riwayat transaksi?</summary><p>Buka menu Riwayat, lalu tekan Hapus Riwayat. Konfirmasi tindakan tersebut untuk menghapus catatan transaksi dari browser ini.</p></details>
+          <details class="faq-item"><summary>Apakah Nuvora terhubung ke bank atau penyedia layanan?</summary><p>Tidak. Nuvora adalah proyek frontend untuk pembelajaran. Semua data pelanggan, saldo, tagihan, dan pembayaran merupakan data dummy.</p></details>
+        </div>
+        <article class="faq-contact"><span>✉</span><div><b>Belum menemukan jawaban?</b><p>Untuk tugas simulasi ini, seluruh bantuan tersedia melalui panduan FAQ di atas.</p></div></article>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><p class="eyebrow">CATATAN DOMPET</p><h1>Riwayat transaksi</h1><p class="muted">Semua transaksi simulasi tersimpan di perangkat ini.</p></div>
+        <div class="history-tools"><div class="filter-pills"><button class="selected" data-filter="all">Semua</button><button data-filter="success">Berhasil</button></div><button class="text-btn danger-text" id="clearHistory">Hapus riwayat</button></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-nav="home"><span>⌂</span><small>Beranda</small></button>
+      <button class="nav-item" data-nav="bills"><span>▤</span><small>Tagihan</small></button>
+      <button class="nav-item nav-main" data-nav="topup"><span>＋</span><small>Isi ulang</small></button>
+      <button class="nav-item" data-nav="spp"><span>▣</span><small>SPP</small></button>
+      <button class="nav-item" data-nav="history"><span>◷</span><small>Riwayat</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
