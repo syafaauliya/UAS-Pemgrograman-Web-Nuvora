@@ -408,3 +408,41 @@ input:focus,select:focus{border-color:#2aa99b;box-shadow:0 0 0 3px rgba(15,118,1
     transition: none !important;
   }
 }
+
+/* Perbaikan layout nominal pulsa di dark mode */
+body.dark #amountGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+}
+
+body.dark #amountGrid .amount-option {
+    min-height: 48px;
+    height: auto;
+    width: 100%;
+    cursor: pointer;
+}
+
+body.dark #amountGrid .custom-amount-wrap {
+    grid-column: auto;
+    min-width: 0;
+}
+
+/* Status tombol terpilih */
+body.dark #amountGrid .amount-option.selected {
+    background: rgba(45, 212, 191, 0.16);
+    color: #5eead4;
+    border: 1px solid #2dd4bf;
+}
+
+/* Input nominal */
+body.dark .custom-amount-input {
+    background: #352b40;
+    border: 1px solid #66566f;
+    color: #ffffff;
+}
+
+body.dark .custom-amount-input input {
+    color: #ffffff;
+}
