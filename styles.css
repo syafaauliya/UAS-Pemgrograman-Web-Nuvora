@@ -756,3 +756,64 @@ body.dark button:disabled { opacity: .48; }
 :is(html.dark, body.dark, .dark) .bill-result .detail-card {
   background-color: #332940 !important;
 }
+
+
+/* NUVORA - FINAL DARK MODE OVERRIDE */
+
+/* Latar seluruh aplikasi */
+body.dark {
+    background: #211b2c !important;
+    color: #f0eaf7 !important;
+}
+
+body.dark .app-shell {
+    background: #211b2c !important;
+}
+
+/* Hasil tagihan PLN, PDAM, internet, dan event */
+body.dark #billResult .bill-result,
+body.dark #billCodeResult .bill-result {
+    background: #332940 !important;
+    background-color: #332940 !important;
+    color: #f0eaf7 !important;
+    border: 1px solid #58496a !important;
+}
+
+/* Judul dan status */
+body.dark .bill-result .result-head h3 {
+    color: #f0eaf7 !important;
+}
+
+/* Rincian tagihan */
+body.dark .bill-result .detail-row {
+    border-bottom: 1px dashed #51435f !important;
+}
+
+body.dark .bill-result .detail-row span {
+    color: #b7acc5 !important;
+}
+
+body.dark .bill-result .detail-row b {
+    color: #eee8f5 !important;
+}
+
+/* Total pembayaran */
+body.dark .bill-result .total-row span {
+    color: #f0eaf7 !important;
+}
+
+body.dark .bill-result .total-row b {
+    color: #5eead4 !important;
+}
+
+/* Hasil pencarian kosong */
+body.dark .result-area .empty-state {
+    background: #332940 !important;
+    color: #b7acc5 !important;
+    border-color: #58496a !important;
+}
+
+body.dark .result-area .empty-state b {
+    color: #f0eaf7 !important;
+}
+
