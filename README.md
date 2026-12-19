@@ -1,4 +1,4 @@
-<img width="736" height="1600" alt="image" src="https://github.com/user-attachments/assets/f68b092d-2eba-4d1f-965d-f1fc39609032" /># Nuvora — Satu Tempat, Semua Pembayaran.
+# Nuvora — Satu Tempat, Semua Pembayaran.
 
 **Nuvora** adalah aplikasi web frontend untuk simulasi pembayaran tagihan rutin, biaya kuliah, pulsa, dan paket data. Aplikasi ini dibuat sebagai proyek pembelajaran dengan tampilan modern, sederhana, dan responsif.
 
