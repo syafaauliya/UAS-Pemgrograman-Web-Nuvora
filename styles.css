@@ -700,49 +700,59 @@ body.dark button:disabled { opacity: .48; }
 }
 
 
-/* NUVORA - FIX HASIL TAGIHAN DARK MODE */
-.dark .bill-result,
-.dark.bill-result,
-html.dark .bill-result,
-body.dark .bill-result {
-    background: #332940 !important;
-    color: #f2edf8 !important;
-    border: 1px solid #58496a !important;
-    box-shadow: 0 10px 28px rgba(0,0,0,.18) !important;
+
+/* =========================================================
+   NUVORA — FINAL DARK MODE OVERRIDE
+   Mendukung class .dark pada body, html, atau app-shell.
+   Target area hasil tagihan PLN/PDAM/Internet/Event dan kode tagihan.
+   ========================================================= */
+:is(html.dark, body.dark, .dark) :is(#billResult, #billCodeResult) .bill-result,
+:is(html.dark, body.dark, .dark) .result-area .bill-result,
+:is(html.dark, body.dark, .dark) .bill-result {
+  background: #332940 !important;
+  background-color: #332940 !important;
+  color: #f2edf8 !important;
+  border: 1px solid #58496a !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22) !important;
 }
 
-.dark .bill-result h3,
-.dark.bill-result h3 {
-    color: #f2edf8 !important;
+:is(html.dark, body.dark, .dark) :is(#billResult, #billCodeResult) .bill-result :is(h1,h2,h3,h4,p,span,b,strong,small,div),
+:is(html.dark, body.dark, .dark) .bill-result :is(h1,h2,h3,h4) {
+  color: #f2edf8;
 }
 
-.dark .bill-result .detail-row,
-.dark.bill-result .detail-row {
-    border-bottom: 1px dashed #51435f !important;
+:is(html.dark, body.dark, .dark) .bill-result .detail-row {
+  border-bottom: 1px dashed #51435f !important;
 }
 
-.dark .bill-result .detail-row span,
-.dark.bill-result .detail-row span {
-    color: #b7acc5 !important;
+:is(html.dark, body.dark, .dark) .bill-result .detail-row span {
+  color: #c2b7ce !important;
 }
 
-.dark .bill-result .detail-row b,
-.dark.bill-result .detail-row b {
-    color: #eee8f5 !important;
+:is(html.dark, body.dark, .dark) .bill-result .detail-row b {
+  color: #f2edf8 !important;
 }
 
-.dark .bill-result .total-row,
-.dark.bill-result .total-row {
-    color: #f2edf8 !important;
+:is(html.dark, body.dark, .dark) .bill-result .total-row {
+  color: #f2edf8 !important;
 }
 
-.dark .bill-result .total-row b,
-.dark.bill-result .total-row b {
-    color: #5eead4 !important;
+:is(html.dark, body.dark, .dark) .bill-result .total-row b {
+  color: #5eead4 !important;
 }
 
-/* Semua teks pada kartu */
-.dark .bill-result *,
-.dark.bill-result * {
-    text-shadow: none;
+:is(html.dark, body.dark, .dark) .bill-result .status {
+  background: #59472d !important;
+  color: #f5cd79 !important;
+}
+
+:is(html.dark, body.dark, .dark) .bill-result .primary-btn,
+:is(html.dark, body.dark, .dark) .bill-result button {
+  color: #ffffff !important;
+}
+
+/* Jangan biarkan utility class/inline background putih mengalahkan tema */
+:is(html.dark, body.dark, .dark) .bill-result[style*="background"],
+:is(html.dark, body.dark, .dark) .bill-result .detail-card {
+  background-color: #332940 !important;
 }
