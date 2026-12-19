@@ -44,6 +44,10 @@ Masukkan screenshot **asli** aplikasi ke folder `assets/screenshots/` dengan nam
 <img width="1893" height="942" alt="image" src="https://github.com/user-attachments/assets/0b327232-24e1-405c-9605-f430aa2bd08a" />
 
 [Cetak Struk]
+
+
+
+
 <img width="535" height="867" alt="image" src="https://github.com/user-attachments/assets/ebf5214b-2685-483e-bca0-4e36a5e385ef" />
 
 [Riwayat Transaksi]
