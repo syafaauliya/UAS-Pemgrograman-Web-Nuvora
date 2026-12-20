@@ -217,7 +217,7 @@ Gunakan data berikut untuk mencoba fitur simulasi.
 
 ## Video Demo Singkat
 
-** Link Video:** https://youtu.be/opRmqzIn0WQ?si=dQOZfXTv0qxcRRA8
+**Link Video:** https://youtu.be/opRmqzIn0WQ?si=dQOZfXTv0qxcRRA8
 
 ## Pengujian Aplikasi
 
